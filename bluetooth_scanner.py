@@ -6,7 +6,7 @@ Features:
 3. Display device name, MAC address, signal strength (RSSI)
 """
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 __app_name__ = "Bluetooth Device Scanner"
 
 import asyncio
@@ -34,6 +34,23 @@ class BluetoothScannerApp:
         self.root.title(f"{__app_name__} v{__version__}")
         self.root.geometry("820x600")
         self.root.minsize(700, 500)
+
+        # Set window icon
+        import os
+        import sys
+        if getattr(sys, 'frozen', False):
+            # Running as exe - icon is embedded by PyInstaller
+            base_path = sys._MEIPASS
+        else:
+            base_path = os.path.dirname(os.path.abspath(__file__))
+        icon_path = os.path.join(base_path, "app_icon.ico")
+        if os.path.exists(icon_path):
+            self.root.iconbitmap(icon_path)
+        else:
+            # Try the source directory ico
+            alt_icon = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app_icon.ico")
+            if os.path.exists(alt_icon):
+                self.root.iconbitmap(alt_icon)
 
         self.scanning = False
         self.scan_thread = None

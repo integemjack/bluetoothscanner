@@ -28,7 +28,7 @@ jobs:
         run: |
           pip install Pillow
           python -c "from PIL import Image; img = Image.open('Bluetooth_check_icon_no_bg.png'); img.save('app_icon.ico', sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])"
-          python -m PyInstaller --onefile --windowed --name "BluetoothScanner" --icon "app_icon.ico" --version-file version_info.py --hidden-import "winrt.windows.foundation.collections" --hidden-import "winrt.windows.devices.bluetooth" --hidden-import "winrt.windows.devices.bluetooth.advertisement" --hidden-import "winrt.windows.devices.bluetooth.genericattributeprofile" --hidden-import "winrt.windows.devices.enumeration" --hidden-import "winrt.windows.foundation" --hidden-import "winrt.windows.storage.streams" bluetooth_scanner.py
+          python -m PyInstaller --onefile --windowed --name "BluetoothScanner" --icon "app_icon.ico" --add-data "app_icon.ico;." --version-file version_info.py --hidden-import "winrt.windows.foundation.collections" --hidden-import "winrt.windows.devices.bluetooth" --hidden-import "winrt.windows.devices.bluetooth.advertisement" --hidden-import "winrt.windows.devices.bluetooth.genericattributeprofile" --hidden-import "winrt.windows.devices.enumeration" --hidden-import "winrt.windows.foundation" --hidden-import "winrt.windows.storage.streams" bluetooth_scanner.py
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
