@@ -30,11 +30,15 @@ jobs:
           python -c "from PIL import Image; img = Image.open('Bluetooth_check_icon_no_bg.png'); img.save('app_icon.ico', sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])"
           python -m PyInstaller --onefile --windowed --name "BluetoothScanner" --icon "app_icon.ico" --add-data "app_icon.ico;." --version-file version_info.py --hidden-import "winrt.windows.foundation.collections" --hidden-import "winrt.windows.devices.bluetooth" --hidden-import "winrt.windows.devices.bluetooth.advertisement" --hidden-import "winrt.windows.devices.bluetooth.genericattributeprofile" --hidden-import "winrt.windows.devices.enumeration" --hidden-import "winrt.windows.foundation" --hidden-import "winrt.windows.storage.streams" bluetooth_scanner.py
 
+      - name: Package zip
+        run: |
+          Compress-Archive -Path dist/BluetoothScanner.exe -DestinationPath dist/BluetoothScanner-Windows.zip
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: BluetoothScanner-Windows
-          path: dist/BluetoothScanner.exe
+          path: dist/BluetoothScanner-Windows.zip
 
   build-macos:
     runs-on: macos-latest
@@ -112,11 +116,15 @@ jobs:
         run: |
           python -m PyInstaller --onefile --windowed --name "BluetoothScanner" --icon "Bluetooth_check_icon_no_bg.png" bluetooth_scanner.py
 
+      - name: Package zip
+        run: |
+          cd dist && zip BluetoothScanner-Linux.zip BluetoothScanner
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: BluetoothScanner-Linux
-          path: dist/BluetoothScanner
+          path: dist/BluetoothScanner-Linux.zip
 
   release:
     needs: [build-windows, build-macos, build-linux]
@@ -131,13 +139,12 @@ jobs:
       - name: Prepare release files
         run: |
           mkdir release
-          cp artifacts/BluetoothScanner-Windows/BluetoothScanner.exe release/BluetoothScanner-Windows.exe
-          cp artifacts/BluetoothScanner-Linux/BluetoothScanner release/BluetoothScanner-Linux
+          cp artifacts/BluetoothScanner-Windows/BluetoothScanner-Windows.zip release/
+          cp artifacts/BluetoothScanner-Linux/BluetoothScanner-Linux.zip release/
           # DMG or app bundle
           if [ -f "artifacts/BluetoothScanner-macOS/BluetoothScanner.dmg" ]; then
             cp artifacts/BluetoothScanner-macOS/BluetoothScanner.dmg release/BluetoothScanner-macOS.dmg
           fi
-          chmod +x release/BluetoothScanner-Linux
 
       - name: Create Release
         uses: softprops/action-gh-release@v2

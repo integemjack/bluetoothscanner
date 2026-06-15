@@ -4,8 +4,8 @@
 # http://msdn.microsoft.com/en-us/library/ms646997.aspx
 VSVersionInfo(
     ffi=FixedFileInfo(
-        filevers=(1, 2, 0, 0),
-        prodvers=(1, 2, 0, 0),
+        filevers=(1, 2, 1, 0),
+        prodvers=(1, 2, 1, 0),
         mask=0x3F,
         flags=0x0,
         OS=0x40004,
@@ -21,11 +21,11 @@ VSVersionInfo(
                     [
                         StringStruct("CompanyName", ""),
                         StringStruct("FileDescription", "Bluetooth Device Scanner"),
-                        StringStruct("FileVersion", "1.2.0"),
+                        StringStruct("FileVersion", "1.2.1"),
                         StringStruct("InternalName", "BluetoothScanner"),
                         StringStruct("OriginalFilename", "BluetoothScanner.exe"),
                         StringStruct("ProductName", "Bluetooth Device Scanner"),
-                        StringStruct("ProductVersion", "1.2.0"),
+                        StringStruct("ProductVersion", "1.2.1"),
                     ],
                 )
             ]

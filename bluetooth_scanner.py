@@ -6,7 +6,7 @@ Features:
 3. Display device name, MAC address, signal strength (RSSI)
 """
 
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 __app_name__ = "Bluetooth Device Scanner"
 
 import asyncio
