@@ -26,7 +26,9 @@ jobs:
 
       - name: Build exe
         run: |
-          python -m PyInstaller --onefile --windowed --name "BluetoothScanner" --version-file version_info.py --hidden-import "winrt.windows.foundation.collections" --hidden-import "winrt.windows.devices.bluetooth" --hidden-import "winrt.windows.devices.bluetooth.advertisement" --hidden-import "winrt.windows.devices.bluetooth.genericattributeprofile" --hidden-import "winrt.windows.devices.enumeration" --hidden-import "winrt.windows.foundation" --hidden-import "winrt.windows.storage.streams" bluetooth_scanner.py
+          pip install Pillow
+          python -c "from PIL import Image; img = Image.open('Bluetooth_check_icon_no_bg.png'); img.save('app_icon.ico', sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])"
+          python -m PyInstaller --onefile --windowed --name "BluetoothScanner" --icon "app_icon.ico" --version-file version_info.py --hidden-import "winrt.windows.foundation.collections" --hidden-import "winrt.windows.devices.bluetooth" --hidden-import "winrt.windows.devices.bluetooth.advertisement" --hidden-import "winrt.windows.devices.bluetooth.genericattributeprofile" --hidden-import "winrt.windows.devices.enumeration" --hidden-import "winrt.windows.foundation" --hidden-import "winrt.windows.storage.streams" bluetooth_scanner.py
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -50,7 +52,21 @@ jobs:
 
       - name: Build app
         run: |
-          python -m PyInstaller --onefile --windowed --name "BluetoothScanner" bluetooth_scanner.py
+          pip install Pillow
+          # Convert PNG to ICNS for macOS
+          mkdir -p icon.iconset
+          sips -z 16 16     Bluetooth_check_icon_no_bg.png --out icon.iconset/icon_16x16.png
+          sips -z 32 32     Bluetooth_check_icon_no_bg.png --out icon.iconset/icon_16x16@2x.png
+          sips -z 32 32     Bluetooth_check_icon_no_bg.png --out icon.iconset/icon_32x32.png
+          sips -z 64 64     Bluetooth_check_icon_no_bg.png --out icon.iconset/icon_32x32@2x.png
+          sips -z 128 128   Bluetooth_check_icon_no_bg.png --out icon.iconset/icon_128x128.png
+          sips -z 256 256   Bluetooth_check_icon_no_bg.png --out icon.iconset/icon_128x128@2x.png
+          sips -z 256 256   Bluetooth_check_icon_no_bg.png --out icon.iconset/icon_256x256.png
+          sips -z 512 512   Bluetooth_check_icon_no_bg.png --out icon.iconset/icon_256x256@2x.png
+          sips -z 512 512   Bluetooth_check_icon_no_bg.png --out icon.iconset/icon_512x512.png
+          sips -z 1024 1024 Bluetooth_check_icon_no_bg.png --out icon.iconset/icon_512x512@2x.png
+          iconutil -c icns icon.iconset -o app_icon.icns
+          python -m PyInstaller --onefile --windowed --name "BluetoothScanner" --icon "app_icon.icns" bluetooth_scanner.py
 
       - name: Create DMG
         run: |
@@ -94,7 +110,7 @@ jobs:
 
       - name: Build binary
         run: |
-          python -m PyInstaller --onefile --windowed --name "BluetoothScanner" bluetooth_scanner.py
+          python -m PyInstaller --onefile --windowed --name "BluetoothScanner" --icon "Bluetooth_check_icon_no_bg.png" bluetooth_scanner.py
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
